@@ -1,0 +1,119 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Formalization of Erdős Problem #1015 (Burr–Erdős–Spencer 1975)"
+  description: >-
+    A complete, self-contained Lean 4 formalization of Erdos1015.erdos_1015 from
+    google-deepmind/formal-conjectures (commit 384a0d0e79b08027ae992a3feda8fa75c794806a):
+    for every t ≥ 3 and all sufficiently large n, the minimum number of uncovered vertices
+    in a packing of vertex-disjoint monochromatic copies of K_t in any 2-edge-coloring of
+    K_n equals R(t, t - 1) - 1 + ((n - (R(t, t - 1) - 1)) % t).
+  authors:
+    - "Ryan Bethencourt"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Ryan Bethencourt"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C55", "05C70"]
+
+sources:
+  - title: "Ramsey theorems for multiple copies of graphs"
+    authors:
+      - "Stefan A. Burr"
+      - "Paul Erdős"
+      - "Joel H. Spencer"
+    id: "https://doi.org/10.1090/S0002-9947-1975-0376424-X"
+    type: "article"
+    location: "Trans. Amer. Math. Soc. 209 (1975), 87-99"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves the exact leftover formula R(t, t - 1) - 1 + x for t ≥ 3 and sufficiently
+      large n via an elementary column-Ramsey augmentation argument.
+  - title: "Formal Conjectures: ErdosProblems/1015.lean"
+    contributors:
+      - name: "The Formal Conjectures Authors"
+        role: "formal-statement-author"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/ErdosProblems/1015.lean"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/ErdosProblems/1015.lean"
+    relationship: "other"
+    note: >-
+      Pinned upstream commit 384a0d0e79b08027ae992a3feda8fa75c794806a;
+      Challenge.lean and Erdos1015.lean match SimpleGraph.graphRamsey,
+      SimpleGraph.classicalRamsey, Erdos1015.CanLeave, Erdos1015.f,
+      Erdos1015.erdos_1015.answer, and Erdos1015.erdos_1015 word-for-word.
+    license: "Apache-2.0"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/ErdosProblems/1015.lean"
+    relationship: "builds-on"
+    note: >-
+      Proves erdos_1015 in google-deepmind/formal-conjectures at commit
+      384a0d0e79b08027ae992a3feda8fa75c794806a.
+
+status:
+  scope: >-
+    Proves Erdos1015.erdos_1015 with zero sorry, zero native_decide, no weakened
+    hypotheses, and standard Lean axioms [propext, Classical.choice, Quot.sound] only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Antigravity agent)"]
+      framework: "Lean 4 + Mathlib v4.36.0"
+      tool_setup: >-
+        Lean 4.36.0 formalization with Mathlib v4.36.0, local lake build and
+        #print axioms audit, and comparator.json configured for Palomar CI Comparator
+        verification against Challenge and Solution.
+      cost:
+        wall_time: "~5 minutes"
+        spend_usd: "not tracked"
+        hardware: "local machine (Apple Silicon macOS)"
+      prompting_notes: >-
+        Self-contained proof: elementary Ramsey existence via strong induction,
+        extremal H_0 + K_{n-m} lower bound, and column-Ramsey augmentation upper bound
+        using pigeonhole on signatures to U and t iterations of 2-color Ramsey.
+  spend_usd: "not tracked"
+  notes: >-
+    Formalized in Lean 4.36.0 and verified locally via lake build and #print axioms
+    (standard axioms only), with comparator.json configured for Palomar Comparator.
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Antigravity verification agent"
+  notes: >-
+    Automated verification checked word-for-word statement alignment against
+    google-deepmind/formal-conjectures at commit 384a0d0e79b08027ae992a3feda8fa75c794806a
+    (FormalConjectures/ErdosProblems/1015.lean and
+    FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Ramsey.lean), confirmed Lean Expr
+    type and definition-value equality between Challenge and Solution for
+    SimpleGraph.graphRamsey, SimpleGraph.classicalRamsey, Erdos1015.CanLeave, Erdos1015.f,
+    Erdos1015.erdos_1015.answer, and Erdos1015.erdos_1015, confirmed lake build exits 0 with
+    zero warnings in Erdos1015.lean and Solution.lean, zero sorry/native_decide/decide +kernel/
+    custom axioms, and #print axioms yields only [propext, Classical.choice, Quot.sound].
+
+alignment:
+  namespace: "Erdos1015"
+  statements:
+    - source: "Burr–Erdős–Spencer (1975), exact leftover for disjoint monochromatic K_t"
+      lean: "Erdos1015.erdos_1015"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Exact match to Erdos1015.erdos_1015 in google-deepmind/formal-conjectures
+        (commit 384a0d0e79b08027ae992a3feda8fa75c794806a).
+
+acknowledgements: >-
+  Mathlib4 community, Lean FRO, Google DeepMind Formal Conjectures team,
+  Stefan A. Burr, Paul Erdős, Joel H. Spencer, and John W. Moon.
