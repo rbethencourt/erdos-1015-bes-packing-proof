@@ -6,9 +6,10 @@ project:
   description: >-
     A complete, self-contained Lean 4 formalization of Erdos1015.erdos_1015 from
     google-deepmind/formal-conjectures (commit 384a0d0e79b08027ae992a3feda8fa75c794806a):
-    for every t ≥ 3 and all sufficiently large n, the minimum number of uncovered vertices
-    in a packing of vertex-disjoint monochromatic copies of K_t in any 2-edge-coloring of
-    K_n equals R(t, t - 1) - 1 + ((n - (R(t, t - 1) - 1)) % t).
+    for each fixed t ≥ 3 and all sufficiently large n, the formula
+    R(t, t - 1) - 1 + ((n - (R(t, t - 1) - 1)) % t) gives the least bound b such that
+    every red-blue edge coloring of K_n admits a packing of vertex-disjoint
+    monochromatic copies of K_t leaving at most b vertices uncovered.
   authors:
     - "Ryan Bethencourt"
   license: "Apache-2.0"
@@ -31,8 +32,9 @@ sources:
     relationship: "formalizes"
     author_endorsement: "not-contacted"
     note: >-
-      Proves the exact leftover formula R(t, t - 1) - 1 + x for t ≥ 3 and sufficiently
-      large n via an elementary column-Ramsey augmentation argument.
+      Proves that for each fixed t ≥ 3 and sufficiently large n, the least worst-case
+      leftover bound over all 2-edge-colorings of K_n is R(t, t - 1) - 1 + x via an
+      elementary column-Ramsey augmentation argument.
   - title: "Formal Conjectures: ErdosProblems/1015.lean"
     contributors:
       - name: "The Formal Conjectures Authors"
@@ -52,8 +54,10 @@ related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/ErdosProblems/1015.lean"
     relationship: "builds-on"
     note: >-
-      Proves erdos_1015 in google-deepmind/formal-conjectures at commit
-      384a0d0e79b08027ae992a3feda8fa75c794806a.
+      The pinned google-deepmind/formal-conjectures revision (commit
+      384a0d0e79b08027ae992a3feda8fa75c794806a) supplies the formal statement of
+      Erdos1015.erdos_1015 (with sorry); this repository supplies the complete Lean 4
+      proof in Erdos1015.lean and Solution.lean.
 
 status:
   scope: >-
